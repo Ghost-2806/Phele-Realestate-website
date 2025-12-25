@@ -1,0 +1,101 @@
+Setup Instructions for PHP Real Estate Project
+==============================================
+
+Step 1: Install XAMPP
+---------------------
+1. Download XAMPP from https://www.apachefriends.org/index.html
+2. Install XAMPP and launch the Control Panel.
+3. Start the Apache and MySQL modules.
+
+Step 2: Create the Database and Tables
+--------------------------------------
+1. Open your browser and go to http://localhost/phpmyadmin
+2. Click "New" in the left sidebar to create a new database.
+3. Enter `infsdb` as the database name and click "Create".
+
+Step 3: Create Tables and Insert Data
+-------------------------------------
+1. Select the `infsdb` database from the left sidebar.
+2. Click the "SQL" tab at the top.
+3. Copy and paste the following SQL code into the SQL editor:
+
+```
+CREATE TABLE `listings` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `type` varchar(50) NOT NULL,
+  `sale_type` varchar(50) NOT NULL,
+  `location` varchar(255) NOT NULL,
+  `bedrooms` int(11) NOT NULL,
+  `bathrooms` int(11) NOT NULL,
+  `size` varchar(50) NOT NULL,
+  `image` varchar(255) NOT NULL,
+  `hall_image` varchar(255) DEFAULT NULL,
+  `kitchen_image` varchar(255) DEFAULT NULL,
+  `bathroom_image` varchar(255) DEFAULT NULL,
+  `total_images` int(11) NOT NULL,
+  `city` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `listings` (`id`, `name`, `type`, `sale_type`, `location`, `bedrooms`, `bathrooms`, `size`, `image`, `hall_image`, `kitchen_image`, `bathroom_image`, `total_images`, `city`) VALUES
+(1, 'Modern House', 'House', 'Sale', 'Relly St, Sunnyside, Pretoria', 3, 1, '750 sqft', 'images/house-img-1.webp', 'images/hall-img-1.webp', 'images/kitchen-img-1.webp', 'images/bathroom-img-1.webp', 4, 'Pretoria'),
+(2, 'Modern Flat', 'Flat', 'Sale', 'Pretoria North, Pretoria', 2, 1, '200 sqft', 'images/house-img-2.webp', 'images/hall-img-2.webp', 'images/kitchen-img-2.webp', 'images/bathroom-img-2.webp', 4, 'Pretoria'),
+(3, 'Modern Flat', 'Apartment', 'Sale', 'Midridge Park, Midrand', 4, 2, '550 sqft', 'images/house-img-3.jpg', 'images/hall-img-3.webp', 'images/kitchen-img-3.webp', 'images/bathroom-img-3.webp', 4, 'Midrand'),
+(4, 'Modern Apartment', 'Apartment', 'Sale', 'Moreleta Park, Pretoria East', 3, 1, '450 sqft', 'images/house-img-4.webp', 'images/hall-img-4.webp', 'images/kitchen-img-4.webp', 'images/bathroom-img-4.webp', 4, 'Pretoria'),
+(5, 'Modern Flats & Apartments', 'Flat', 'Sale', 'Durban Beach, Durban', 3, 2, '750 sqft', 'images/house-img-5.webp', 'images/hall-img-5.webp', 'images/kitchen-img-5.webp', 'images/bathroom-img-5.webp', 4, 'Durban'),
+(6, 'Modern Apartment', 'Apartment', 'Sale', 'Mooikloof Ridge, Pretoria East', 3, 2, '750 sqft', 'images/house-img-6.webp', 'images/hall-img-6.webp', 'images/kitchen-img-6.webp', 'images/bathroom-img-6.webp', 4, 'Pretoria');
+
+CREATE TABLE `users` (
+  `user_id` int(11) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `email` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `users` (`user_id`, `name`, `email`, `password`, `created_at`, `updated_at`) VALUES
+(1, 'Eddie', 'Eddie@gmail.com', '$2y$10$VXFls4urBpdSm00zxumaIe3fA906ZFI3PR4u/HSFzrv54NMzdYtcK', '2024-10-08 12:30:57', '2024-10-08 12:30:57'),
+(2, 'Edward', 'Edward2@gmail.com', '$2y$10$VGjSwLIki8UsE8e3XOYtYO857tgP.gh4A/s/hBWWJ7NmZ.j/eOjFu', '2024-10-08 22:48:00', '2024-10-08 22:48:00'),
+(6, 'Edward', 'Edward22@gmail.com', '$2y$10$C.kzQhX2OdsSIb.XgqxdXe0l2.j6Uw5LZP5xdUQnY8YqtbQMtxQvm', '2024-10-08 22:53:34', '2024-10-08 22:53:34');
+
+ALTER TABLE `listings`
+  ADD PRIMARY KEY (`id`);
+
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`user_id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+ALTER TABLE `listings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+ALTER TABLE `users`
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+```
+
+4. Click "Go" to execute the SQL and create the tables with sample data.
+
+Step 4: Configure Your PHP Project
+----------------------------------
+1. Place your project folder (`designnew`) in `c:\xampp\htdocs\`.
+2. Make sure your `config.php` file has the correct database connection:
+   ```php
+   $conn = new mysqli('localhost', 'root', '', 'infsdb');
+   if ($conn->connect_error) {
+       die("Connection failed: " . $conn->connect_error);
+   }
+   ```
+   (Default XAMPP MySQL user is `root` with no password.)
+
+Step 5: Run the Application
+---------------------------
+1. Open your browser and go to:  
+   http://localhost/designnew/
+2. Your PHP application should now be running and connected to the database.
+
+Troubleshooting
+---------------
+- If you see errors, check:
+  - Database credentials in `config.php`.
+  - That Apache and MySQL are running.
+  - That your tables and data exist in phpMyAdmin.

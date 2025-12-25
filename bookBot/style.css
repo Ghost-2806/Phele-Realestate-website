@@ -1,0 +1,136 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #222831;
+}
+
+.container {
+  width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: #64646f33 0px 7px 29px 0px;
+  background: #31363F;
+}
+
+.title {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #edf1f3;
+}
+
+.chat {
+  height: 400px;
+  overflow-y: scroll;
+  margin: 20px 0;
+  padding: 10px;
+  border: 2px solid #545250;
+  border-radius: 5px;
+  background: #222831;
+}
+
+.message {
+  display: flex;
+  align-items: center;
+  margin: 10px 0;
+}
+
+.user {
+  justify-content: flex-end;
+}
+
+.bot {
+  justify-content: flex-start;
+}
+
+.text {
+  max-width: 70%;
+  padding: 10px;
+  border-radius: 10px;
+  font-size: 16px;
+  color: white;
+}
+
+.user .text {
+  background: #4a4d52;
+}
+
+.bot .text {
+  background: #8c8c8e;
+}
+
+/* User's response buttons inside a box on the right */
+.user-response-box {
+  max-width: 70%;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #4a4d52;
+  display: flex;
+  justify-content: flex-end;
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.user-button {
+  margin-left: 10px;
+  background-color: #ffffff;
+  color: #333333;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.user-button:hover {
+  background-color: #e0e0e0;
+}
+
+.chat::-webkit-scrollbar {
+  width: 10px;
+}
+
+.chat::-webkit-scrollbar-thumb {
+  background: #bcbdc0;
+  border-radius: 10px;
+}
+.user-icon, .bot-icon {
+  width: 40px; /* Set a size for the icons */
+  height: 40px; /* Maintain aspect ratio */
+  border-radius: 50%; /* Make them circular */
+  margin-right: 10px; /* Space between icon and text */
+  vertical-align: middle; /* Align icons with text */
+}
+
+.message {
+  display: flex; /* Use flexbox for layout */
+  align-items: center; /* Center items vertically */
+  margin: 10px 0; /* Add margin to separate messages */
+}
+
+.user {
+  justify-content: flex-end; /* Align user messages to the right */
+}
+
+.bot {
+  justify-content: flex-start; /* Align bot messages to the left */
+}
+
+.text {
+  max-width: 70%; /* Limit width of message text */
+  padding: 10px; /* Padding around text */
+  border-radius: 10px; /* Rounded corners */
+  font-size: 16px; /* Font size */
+  color: white; /* Text color */
+}
+
+.user .text {
+  background: #4a4d52; /* User message background */
+}
+
+.bot .text {
+  background: #8c8c8e; /* Bot message background */
+}

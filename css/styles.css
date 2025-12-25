@@ -1,0 +1,66 @@
+
+/* Styles for chatbot */
+#chatbot {
+   position: fixed;
+   bottom: 20px;
+   right: 20px;
+   background-color: #fff;
+   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+   width: 300px;
+   max-height: 400px;
+   border-radius: 10px;
+   overflow: hidden;
+   display: none;
+   flex-direction: column;
+}
+
+#chatbot-header {
+   background-color: #007bff;
+   color: white;
+   padding: 10px;
+   text-align: center;
+   font-weight: bold;
+}
+
+#chatbot-messages {
+   padding: 10px;
+   flex-grow: 1;
+   overflow-y: auto;
+   max-height: 300px;
+}
+
+#chatbot-footer {
+   padding: 10px;
+   border-top: 1px solid #ddd;
+}
+
+.message {
+   background-color: #f1f1f1;
+   padding: 8px;
+   border-radius: 5px;
+   margin: 5px 0;
+}
+
+.message.bot {
+   background-color: #007bff;
+   color: white;
+   text-align: left;
+}
+
+.message.user {
+   background-color: #f1f1f1;
+   text-align: right;
+}
+
+#chatbot-button {
+   position: fixed;
+   bottom: 20px;
+   right: 20px;
+   background-color: #007bff;
+   color: white;
+   padding: 10px 15px;
+   border-radius: 50%;
+   cursor: pointer;
+   font-size: 20px;
+   z-index: 1000;
+}

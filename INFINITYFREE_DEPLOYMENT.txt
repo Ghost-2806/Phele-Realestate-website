@@ -1,0 +1,235 @@
+Step-by-Step Guide: Deploy PHP App to InfinityFree
+===================================================
+
+STEP 1: Sign Up for InfinityFree Account
+-----------------------------------------
+1. Go to https://www.infinityfree.net
+2. Click "Sign Up" button
+3. Enter your email address and create a password
+4. Verify your email address (check inbox/spam folder)
+5. Log in to your InfinityFree account
+
+STEP 2: Create a New Website
+-----------------------------
+1. After logging in, click "Create Account" button
+2. Choose a subdomain name (e.g., propertyapp.infinityfreeapp.com)
+   OR use your own domain if you have one
+3. Enter your desired subdomain (e.g., "propertyapp")
+4. Leave the directory as "htdocs"
+5. Click "Create Account"
+6. Wait for account creation (usually takes 2-5 minutes)
+
+STEP 3: Get Your FTP Credentials
+---------------------------------
+1. Once account is created, go to your Control Panel
+2. Find "FTP Details" or "Upload Files" section
+3. Note down these details:
+   - FTP Hostname (e.g., ftpupload.net)
+   - FTP Username (e.g., epiz_12345678)
+   - FTP Password (use the password you set)
+   - FTP Port: 21
+
+STEP 4: Upload Your Files Using FileZilla
+------------------------------------------
+Option A - Using FileZilla (Recommended):
+1. Download FileZilla from https://filezilla-project.org/download.php?type=client
+2. Install and open FileZilla
+3. In FileZilla, enter:
+   - Host: ftpupload.net (your FTP hostname)
+   - Username: your FTP username
+   - Password: your FTP password
+   - Port: 21
+4. Click "Quickconnect"
+5. In the left panel (Local site), navigate to: c:\xampp\htdocs\designnew
+6. In the right panel (Remote site), navigate to: htdocs folder
+7. Select ALL files and folders from the left panel
+8. Right-click and select "Upload"
+9. Wait for all files to upload (may take 5-10 minutes)
+
+Option B - Using Built-in File Manager:
+1. Go to InfinityFree Control Panel
+2. Click "Online File Manager" or "File Manager"
+3. Navigate to "htdocs" folder
+4. Click "Upload" button
+5. Select all your project files and upload
+   (Note: This may be slower for multiple files)
+
+STEP 5: Create MySQL Database
+------------------------------
+1. Go back to InfinityFree Control Panel
+2. Find "MySQL Databases" section and click it
+3. Click "Create Database"
+4. Enter database name: infsdb
+5. Click "Create Database"
+6. Note down these details:
+   - Database Name (e.g., epiz_12345678_infsdb)
+   - Database Username (e.g., epiz_12345678)
+   - Database Password (your password)
+   - MySQL Hostname (e.g., sql123.infinityfree.net)
+
+STEP 6: Import Database Tables
+-------------------------------
+1. In Control Panel, find "phpMyAdmin" and click it
+2. Log in using your database credentials
+3. Click on your database name (epiz_12345678_infsdb) in left sidebar
+4. Click "SQL" tab at the top
+5. Copy and paste this SQL code:
+
+CREATE TABLE `listings` (
+  `id` int(11) NOT NULL,
+  `name` varchar(255) NOT NULL,
+  `type` varchar(50) NOT NULL,
+  `sale_type` varchar(50) NOT NULL,
+  `location` varchar(255) NOT NULL,
+  `bedrooms` int(11) NOT NULL,
+  `bathrooms` int(11) NOT NULL,
+  `size` varchar(50) NOT NULL,
+  `image` varchar(255) NOT NULL,
+  `hall_image` varchar(255) DEFAULT NULL,
+  `kitchen_image` varchar(255) DEFAULT NULL,
+  `bathroom_image` varchar(255) DEFAULT NULL,
+  `total_images` int(11) NOT NULL,
+  `city` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `listings` (`id`, `name`, `type`, `sale_type`, `location`, `bedrooms`, `bathrooms`, `size`, `image`, `hall_image`, `kitchen_image`, `bathroom_image`, `total_images`, `city`) VALUES
+(1, 'Modern House', 'House', 'Sale', 'Relly St, Sunnyside, Pretoria', 3, 1, '750 sqft', 'images/house-img-1.webp', 'images/hall-img-1.webp', 'images/kitchen-img-1.webp', 'images/bathroom-img-1.webp', 4, 'Pretoria'),
+(2, 'Modern Flat', 'Flat', 'Sale', 'Pretoria North, Pretoria', 2, 1, '200 sqft', 'images/house-img-2.webp', 'images/hall-img-2.webp', 'images/kitchen-img-2.webp', 'images/bathroom-img-2.webp', 4, 'Pretoria'),
+(3, 'Modern Flat', 'Apartment', 'Sale', 'Midridge Park, Midrand', 4, 2, '550 sqft', 'images/house-img-3.jpg', 'images/hall-img-3.webp', 'images/kitchen-img-3.webp', 'images/bathroom-img-3.webp', 4, 'Midrand'),
+(4, 'Modern Apartment', 'Apartment', 'Sale', 'Moreleta Park, Pretoria East', 3, 1, '450 sqft', 'images/house-img-4.webp', 'images/hall-img-4.webp', 'images/kitchen-img-4.webp', 'images/bathroom-img-4.webp', 4, 'Pretoria'),
+(5, 'Modern Flats & Apartments', 'Flat', 'Sale', 'Durban Beach, Durban', 3, 2, '750 sqft', 'images/house-img-5.webp', 'images/hall-img-5.webp', 'images/kitchen-img-5.webp', 'images/bathroom-img-5.webp', 4, 'Durban'),
+(6, 'Modern Apartment', 'Apartment', 'Sale', 'Mooikloof Ridge, Pretoria East', 3, 2, '750 sqft', 'images/house-img-6.webp', 'images/hall-img-6.webp', 'images/kitchen-img-6.webp', 'images/bathroom-img-6.webp', 4, 'Pretoria');
+
+CREATE TABLE `users` (
+  `user_id` int(11) NOT NULL,
+  `name` varchar(50) NOT NULL,
+  `email` varchar(50) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+INSERT INTO `users` (`user_id`, `name`, `email`, `password`, `created_at`, `updated_at`) VALUES
+(1, 'Eddie', 'Eddie@gmail.com', '$2y$10$VXFls4urBpdSm00zxumaIe3fA906ZFI3PR4u/HSFzrv54NMzdYtcK', '2024-10-08 12:30:57', '2024-10-08 12:30:57'),
+(2, 'Edward', 'Edward2@gmail.com', '$2y$10$VGjSwLIki8UsE8e3XOYtYO857tgP.gh4A/s/hBWWJ7NmZ.j/eOjFu', '2024-10-08 22:48:00', '2024-10-08 22:48:00'),
+(6, 'Edward', 'Edward22@gmail.com', '$2y$10$C.kzQhX2OdsSIb.XgqxdXe0l2.j6Uw5LZP5xdUQnY8YqtbQMtxQvm', '2024-10-08 22:53:34', '2024-10-08 22:53:34');
+
+ALTER TABLE `listings`
+  ADD PRIMARY KEY (`id`);
+
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`user_id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+ALTER TABLE `listings`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+ALTER TABLE `users`
+  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+6. Click "Go" button to execute the SQL
+7. Verify tables are created by checking left sidebar
+
+STEP 7: Update config.php File
+-------------------------------
+1. Using FileZilla or File Manager, open config.php file
+2. Replace the contents with your InfinityFree database details:
+
+<?php
+$host = 'sql123.infinityfree.net';  // Replace with YOUR MySQL hostname
+$username = 'epiz_12345678';         // Replace with YOUR database username
+$password = 'your-database-password'; // Replace with YOUR database password
+$database = 'epiz_12345678_infsdb';  // Replace with YOUR database name
+
+$conn = new mysqli($host, $username, $password, $database);
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+?>
+
+3. Save the file
+4. Upload the updated config.php to your server (overwrite the old one)
+
+STEP 8: Test Your Website
+--------------------------
+1. Open your browser
+2. Go to your website URL (e.g., http://propertyapp.infinityfreeapp.com)
+3. You should see your homepage
+4. Test these features:
+   - Browse property listings
+   - Register a new account
+   - Login with registered account
+   - View property details
+   - Use the chatbot
+   - Contact form
+
+STEP 9: Test Registration and Login
+------------------------------------
+1. Click "Register" button
+2. Fill in the registration form:
+   - Name: Test User
+   - Email: testuser@example.com
+   - Password: Test123456
+   - Confirm Password: Test123456
+3. Click "Register Now"
+4. If successful, you'll be redirected to login page
+5. Login with your new credentials
+6. Browse the site as logged-in user
+
+TROUBLESHOOTING
+---------------
+Problem: Website shows "Database Connection Failed"
+Solution: 
+- Double-check config.php has correct database credentials
+- Verify database was created in Step 5
+- Make sure MySQL hostname is correct
+
+Problem: Images not showing
+Solution:
+- Verify "images" folder was uploaded correctly
+- Check file permissions (should be 644 for files, 755 for folders)
+- Check image paths in database match actual file locations
+
+Problem: Registration not working
+Solution:
+- Verify "users" table was created in Step 6
+- Check phpMyAdmin to see if table exists
+- Look for error messages on the page
+
+Problem: Pages show 404 error
+Solution:
+- Make sure all files are in "htdocs" folder, not a subfolder
+- Check .htaccess file was uploaded
+- Verify file names match exactly (case-sensitive)
+
+Problem: FTP upload fails
+Solution:
+- Try using passive mode in FileZilla (Settings > Connection > FTP)
+- Check your internet connection
+- Try uploading files in smaller batches
+
+IMPORTANT NOTES
+---------------
+- InfinityFree free hosting has some limitations:
+  * Daily bandwidth limit
+  * File upload size limits
+  * Some email functions may not work
+  * Ads may be displayed on free sites
+  
+- For better performance, consider upgrading to premium hosting
+
+- Your website URL will be: http://yoursubdomain.infinityfreeapp.com
+
+- Keep your FTP and database credentials safe and private
+
+- Backup your database regularly using phpMyAdmin export feature
+
+NEXT STEPS
+----------
+1. Test all functionality thoroughly
+2. Consider adding custom domain (if you have one)
+3. Monitor your site's performance in Control Panel
+4. Add more features or customize as needed
+5. For production use, upgrade to paid hosting for better reliability
+
+Your site is now live! Share your URL with others to showcase your work.

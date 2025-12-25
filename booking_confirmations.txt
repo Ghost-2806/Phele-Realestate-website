@@ -1,0 +1,37 @@
+
+=== NEW BOOKING CONFIRMATION ===
+Date: 2025-09-07 20:34:50
+Customer Name: 
+Customer Email: 
+Selected Time: October 25th 9:00 AM
+Privacy: Private
+Additional Info: undefined
+================================
+
+
+=== NEW BOOKING CONFIRMATION ===
+Date: 2025-09-07 21:07:26
+Customer Name: aadil
+Customer Email: am8693211@gmail.com
+Selected Time: October 29th 12:00 PM
+Privacy: Private
+================================
+
+
+=== NEW BOOKING CONFIRMATION ===
+Date: 2025-09-07 21:09:17
+Customer Name: aadil
+Customer Email: am8693211@gmail.com
+Selected Time: October 29th 12:00 PM
+Privacy: Public
+================================
+
+
+=== NEW BOOKING CONFIRMATION ===
+Date: 2025-09-08 17:20:43
+Customer Name: aadil
+Customer Email: am8693211@gmail.com
+Selected Time: November 6th 3:00 PM
+Privacy: Public
+================================
+

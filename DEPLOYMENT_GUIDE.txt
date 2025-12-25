@@ -1,0 +1,152 @@
+Step-by-Step Guide: Hosting PHP App on GitHub and Render
+============================================================
+
+PART 1: Push Your Code to GitHub
+---------------------------------
+
+Step 1: Initialize Git Repository
+1. Open terminal/command prompt in your project folder (c:\xampp\htdocs\designnew)
+2. Run: git init
+3. Run: git add .
+4. Run: git commit -m "Initial commit"
+
+Step 2: Create GitHub Repository
+1. Go to https://github.com
+2. Click "New repository" or the "+" icon
+3. Name your repository (e.g., "property-finder-web-app")
+4. Leave it public or make it private
+5. DO NOT initialize with README (you already have code)
+6. Click "Create repository"
+
+Step 3: Push Code to GitHub
+1. Copy the repository URL from GitHub (e.g., https://github.com/yourusername/property-finder-web-app.git)
+2. Run: git remote add origin [your-repository-url]
+3. Run: git branch -M main
+4. Run: git push -u origin main
+
+PART 2: Deploy to Render
+-------------------------
+
+Step 4: Prepare Your Project for Render
+1. Create a file named "render.yaml" in your project root with this content:
+
+services:
+  - type: web
+    name: property-finder
+    env: php
+    buildCommand: composer install
+    startCommand: php -S 0.0.0.0:$PORT -t .
+    
+databases:
+  - name: propertydb
+    databaseName: infsdb
+    user: propertyuser
+
+2. Update your config.php to use environment variables:
+   
+<?php
+$host = getenv('DB_HOST') ?: 'localhost';
+$username = getenv('DB_USER') ?: 'root';
+$password = getenv('DB_PASSWORD') ?: '';
+$database = getenv('DB_NAME') ?: 'infsdb';
+
+$conn = new mysqli($host, $username, $password, $database);
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+?>
+
+3. Commit and push these changes:
+   git add .
+   git commit -m "Prepare for Render deployment"
+   git push
+
+Step 5: Create Render Account and Deploy
+1. Go to https://render.com
+2. Sign up or log in (you can use your GitHub account)
+3. Click "New +" and select "Web Service"
+4. Connect your GitHub repository
+5. Configure the service:
+   - Name: property-finder
+   - Environment: PHP
+   - Build Command: composer install (or leave blank)
+   - Start Command: php -S 0.0.0.0:$PORT -t .
+6. Click "Create Web Service"
+
+Step 6: Set Up Database on Render
+1. In Render dashboard, click "New +" and select "PostgreSQL" or use an external MySQL service
+2. For MySQL, you'll need to use a service like:
+   - PlanetScale (https://planetscale.com) - Free tier available
+   - Railway (https://railway.app) - Free tier available
+   - ClearDB (MySQL on Heroku-like platforms)
+
+Step 7: Configure Database on PlanetScale (Recommended for MySQL)
+1. Go to https://planetscale.com and sign up
+2. Create new database named "infsdb"
+3. Get connection details (host, username, password, database name)
+4. Import your database:
+   - Go to "Console" tab
+   - Copy your SQL from setup.txt and run it
+5. Copy the connection string
+
+Step 8: Add Environment Variables to Render
+1. Go to your Render web service dashboard
+2. Click "Environment" in the left sidebar
+3. Add these environment variables:
+   - DB_HOST: [your-planetscale-host]
+   - DB_USER: [your-planetscale-username]
+   - DB_PASSWORD: [your-planetscale-password]
+   - DB_NAME: infsdb
+4. Click "Save Changes"
+
+Step 9: Deploy and Test
+1. Render will automatically deploy your app
+2. Wait for deployment to complete (usually 2-5 minutes)
+3. Click the URL provided by Render to view your live app
+4. Test registration, login, and browsing listings
+
+ALTERNATIVE: Deploy to InfinityFree (Free PHP Hosting with MySQL)
+-----------------------------------------------------------------
+
+Step 1: Sign Up for InfinityFree
+1. Go to https://www.infinityfree.net
+2. Sign up for a free account
+3. Create a new website (choose a subdomain or use your own domain)
+
+Step 2: Upload Files via FTP
+1. Get FTP credentials from InfinityFree dashboard
+2. Download FileZilla or use built-in file manager
+3. Upload all your project files to the "htdocs" folder
+
+Step 3: Create MySQL Database
+1. Go to InfinityFree Control Panel
+2. Find "MySQL Databases"
+3. Create new database named "infsdb"
+4. Note the database name, username, and password
+5. Open phpMyAdmin from the control panel
+6. Import your database using the SQL from setup.txt
+
+Step 4: Update config.php
+1. Update config.php with your InfinityFree database credentials:
+   $host = 'sql123.infinityfree.net'; // Your MySQL hostname
+   $username = 'epiz_12345678'; // Your database username
+   $password = 'your-password'; // Your database password
+   $database = 'epiz_12345678_infsdb'; // Your database name
+
+Step 5: Access Your Site
+1. Your site will be available at: http://yoursubdomain.infinityfree.net
+2. Test all functionality
+
+TROUBLESHOOTING
+---------------
+- If images don't load, check that the "images" folder is uploaded correctly
+- If database connection fails, verify credentials in config.php
+- Check error logs in your hosting dashboard
+- Ensure all file permissions are set correctly (usually 644 for files, 755 for folders)
+
+NOTES
+-----
+- Free hosting services may have limitations (bandwidth, storage, uptime)
+- For production use, consider paid hosting like DigitalOcean, Linode, or Heroku
+- Always keep your GitHub repository private if it contains sensitive data
+- Never commit config.php with actual credentials to public repositories
